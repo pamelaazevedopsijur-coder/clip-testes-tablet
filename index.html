@@ -44,6 +44,7 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; just
   <section class="tela" id="t-bfp-ini"><h1 style="font-size:40px">Como responder</h1><div class="instr" id="bfp-instr"></div><div class="esc"><span>1<small>Descreve-me muito mal</small></span><span>4<small>Mais ou menos</small></span><span>7<small>Descreve-me muito bem</small></span></div><button class="play" id="bfp-play">▶ Começar<small>toque para iniciar</small></button></section>
   <section class="tela" id="t-bfp"><div class="topinfo"><span id="bfp-n">Item 1 de 126</span><span class="estrelas" id="bfp-est"></span></div><div class="prog"><i id="bfp-bar"></i></div><div class="item" id="bfp-txt"></div><div class="n7" id="bfp-n7"></div><div class="ext"><span>Descreve-me muito mal</span><span>Descreve-me muito bem</span></div><div class="msgmeta" id="bfp-msg"></div></section>
   <section class="tela" id="t-r2"><div class="num" id="r2-num">Prancha 1</div><img class="img" id="r2-img" alt="" hidden><div class="letras" id="r2-let"></div><p class="sub" id="r2-dica">Toque na resposta que completa o desenho.</p></section>
+  <section class="tela" id="t-col"><div class="num" id="col-num">Item</div><div id="col-pag" style="position:relative;width:100%;max-width:980px"><img class="img cheia" id="col-img" alt="" draggable="false" style="width:100%"><span id="col-pulso" style="position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(238,116,24,.35);display:none;pointer-events:none"></span></div><p class="sub" id="col-dica">Toque na figura que não faz parte do grupo.</p></section>
   <section class="tela" id="t-fdt-play"><h1 style="font-size:40px" id="fdt-tit">Vamos jogar?</h1><p class="msg">Quando você tocar no botão verde, vai começar. Responda o mais depressa que puder, sem errar.</p><button class="play" id="fdt-play">▶ PLAY<small>toque para começar</small></button></section>
   <section class="tela" id="t-img"><div class="num" id="img-tit"></div><img class="img cheia" id="img-img" alt=""><p class="msg sub" id="img-txt"></p></section>
   <section class="tela" id="t-fim"><div class="estrela">★</div><h1 style="font-size:46px" id="fim-tit">Terminamos!</h1><p class="msg" id="fim-txt">Muito obrigada. Chame a psicóloga.</p></section>
@@ -60,7 +61,7 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; just
 <script>
 (function () {
   'use strict';
-  var $ = function (s) { return document.querySelector(s); }, pro = null, peer = null, conn = null, code = '', nTent = 0, ultimoItem = null, ultimaPlaca = null;
+  var $ = function (s) { return document.querySelector(s); }, pro = null, peer = null, conn = null, code = '', nTent = 0, ultimoItem = null, ultimaPlaca = null, colAtual = null;
   var m = /^#sala-([a-z0-9]{4,12})$/i.exec(location.hash); code = m ? m[1].toLowerCase() : '';
   function tela(id) { document.querySelectorAll('.tela').forEach(function (e) { e.classList.toggle('on', e.id === id); }); }
   function rot(t) { $('#rot').textContent = t; } function ligado(b) { $('#estado').classList.toggle('on', b); }
@@ -89,6 +90,11 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; just
       Array.prototype.forEach.call($('#r2-let').children, function (b) { b.classList.remove('sel'); });
       tela('t-r2'); rot('prancha ' + d.i);
     }
+    else if (d.t === 'col-item') {
+      colAtual = d; $('#col-num').textContent = d.rot || ''; var ci = $('#col-img'); if (d.img) { ci.src = d.img; ci.hidden = false; } else { ci.hidden = true; ci.removeAttribute('src'); }
+      $('#col-dica').textContent = d.ex ? 'Vamos treinar primeiro, com a psicóloga.' : (d.img ? 'Toque na figura que não faz parte do grupo.' : 'Olhe a página com a psicóloga e toque na figura.');
+      tela('t-col'); rot((d.rot || 'item').toLowerCase());
+    }
     else if (d.t === 'fdt-play') { $('#fdt-tit').textContent = d.titulo || 'Vamos jogar?'; tela('t-fdt-play'); rot(d.titulo || 'atividade'); }
     else if (d.t === 'img') { $('#img-tit').textContent = d.titulo || ''; $('#img-img').src = d.img || ''; $('#img-img').hidden = !d.img; $('#img-txt').textContent = d.texto || ''; tela('t-img'); rot(d.titulo || 'atividade'); }
     else if (d.t === 'fim') { $('#fim-tit').textContent = d.titulo || 'Terminamos!'; $('#fim-txt').textContent = d.texto || 'Muito obrigada. Chame a psicóloga.'; tela('t-fim'); rot('fim'); }
@@ -97,6 +103,15 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; just
   /* ---- botões da criança ---- */
   var n7 = $('#bfp-n7'); for (var i = 1; i <= 7; i++) { (function (n) { var b = document.createElement('button'); b.textContent = n; b.dataset.n = n; b.onclick = function () { b.classList.add('sel'); bip(); enviar({ t: 'resp', i: ultimoItem, v: n }); }; n7.appendChild(b); })(i); }
   var let_ = $('#r2-let'); 'ABCDEFGH'.split('').forEach(function (L) { var b = document.createElement('button'); b.textContent = L; b.onclick = function () { b.classList.add('sel'); bip(); enviar({ t: 'resp', i: ultimaPlaca, v: L }); }; let_.appendChild(b); });
+  /* Columbia 3: o toque vira a opção do aplicador (a criança vê a página do lado oposto, por isso a ordem é invertida) */
+  $('#col-pag').addEventListener('click', function (ev) {
+    if (!colAtual || colAtual.ex || !colAtual.i) return; var im = $('#col-img'); if (im.hidden) return; var b = im.getBoundingClientRect();
+    if (ev.clientX < b.left || ev.clientX > b.right || ev.clientY < b.top + b.height * 0.12 || ev.clientY > b.bottom) return;
+    var f = (ev.clientX - b.left) / b.width, n = colAtual.n, cs = colAtual.x, j = 0;
+    if (cs && cs.length === n) { var best = 9; cs.forEach(function (x, q) { var dd = Math.abs(x - f); if (dd < best) { best = dd; j = q; } }); } else j = Math.max(0, Math.min(n - 1, Math.floor(f * n)));
+    var p = $('#col-pulso'); p.style.left = (ev.clientX - b.left) + 'px'; p.style.top = (ev.clientY - b.top) + 'px'; p.style.display = 'block'; setTimeout(function () { p.style.display = 'none'; }, 260);
+    bip(); enviar({ t: 'resp', i: colAtual.i, v: n - j });
+  });
   $('#bfp-play').onclick = function () { tela_cheia(); bip(); enviar({ t: 'play' }); };
   $('#fdt-play').onclick = function () { tela_cheia(); bip(); enviar({ t: 'play' }); };
 
