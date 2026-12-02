@@ -26,6 +26,7 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; just
 .topinfo { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 16px; color: #6c655c; } .estrelas { color: var(--gold); font-size: 26px; letter-spacing: 4px; } .estrelas i { color: #d9d0bb; font-style: normal; }
 .item { font: 500 38px/1.3 Georgia, serif; min-height: 150px; display: flex; align-items: center; justify-content: center; padding: 0 6px; }
 .n7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; width: 100%; } .n7 button { font: 700 36px Georgia, serif; aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; } .n7 button.sel { background: var(--gold); border-color: var(--gold); transform: scale(1.08); }
+.n4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; width: 100%; } .n4 button { font: 700 40px Georgia, serif; border-radius: 24px; border: 3px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; padding: 20px 4px; display: flex; flex-direction: column; align-items: center; gap: 6px; } .n4 button small { font: 600 16px sans-serif; color: #6c655c; } .n4 button.sel { background: var(--gold); border-color: var(--gold); transform: scale(1.05); } .n4 button.sel small { color: var(--ink); }
 .ext { display: flex; justify-content: space-between; width: 100%; color: #6c655c; font-size: 16px; }
 .letras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; width: 100%; max-width: 640px; } .letras button { font: 700 44px Georgia, serif; padding: 22px 0; border-radius: 16px; border: 3px solid var(--line); background: #fff; cursor: pointer; } .letras button.sel { background: var(--forest); color: #fff; border-color: var(--forest); }
 .img { width: 100%; max-height: 62vh; object-fit: contain; border-radius: 12px; background: #fff; border: 1px solid var(--line); } .img.cheia { max-height: 78vh; }
@@ -51,6 +52,8 @@ main { flex: 1; display: flex; flex-direction: column; align-items: center; just
   <section class="tela" id="t-espera"><div class="festa">🦋</div><p class="msg">Tudo pronto. Aguarde a psicóloga começar.</p></section>
   <section class="tela" id="t-bfp-ini"><h1 style="font-size:40px">Como responder</h1><div class="instr" id="bfp-instr"></div><button class="ouvir" id="bfp-ouvir">🔊 Ouvir de novo</button><div class="esc"><span>1<small>Descreve-me muito mal</small></span><span>4<small>Mais ou menos</small></span><span>7<small>Descreve-me muito bem</small></span></div><button class="play" id="bfp-play">▶ Começar<small>toque para iniciar</small></button></section>
   <section class="tela" id="t-bfp"><div class="topinfo"><span id="bfp-n">Item 1 de 126</span><span class="estrelas" id="bfp-est"></span></div><div class="prog"><i id="bfp-bar"></i></div><div class="item" id="bfp-txt"></div><button class="ouvir" id="bfp-item-ouvir">🔊 Ouvir a frase</button><div class="n7" id="bfp-n7"></div><div class="ext"><span>Descreve-me muito mal</span><span>Descreve-me muito bem</span></div><div class="msgmeta" id="bfp-msg"></div></section>
+  <section class="tela" id="t-masc-ini"><h1 style="font-size:40px">Como responder</h1><div class="instr" id="masc-instr"></div><button class="ouvir" id="masc-ouvir">🔊 Ouvir de novo</button><div class="esc"><span>0<small>Nunca</small></span><span>1<small>Raramente</small></span><span>2<small>Às vezes</small></span><span>3<small>Frequentemente</small></span></div><button class="play" id="masc-play">▶ Começar<small>toque para iniciar</small></button></section>
+  <section class="tela" id="t-masc"><div class="topinfo"><span id="masc-n">Item 1 de 39</span><span class="estrelas" id="masc-est"></span></div><div class="prog"><i id="masc-bar"></i></div><div class="item" id="masc-txt"></div><button class="ouvir" id="masc-item-ouvir">🔊 Ouvir a frase</button><div class="n4" id="masc-n4"></div><div class="ext"><span>Nunca é verdade sobre mim</span><span>Frequentemente é verdade sobre mim</span></div><div class="msgmeta" id="masc-msg"></div></section>
   <section class="tela" id="t-r2"><div class="mas" id="r2-mas"><span class="bicho">🦉</span><span class="balao" id="r2-balao"></span></div><div class="prog"><i id="r2-bar"></i></div><div class="num" id="r2-num">Prancha 1</div><img class="img" id="r2-img" alt="" hidden><div class="letras" id="r2-let"></div><button class="cont" id="r2-cont" hidden>▶ Continuar</button><p class="sub" id="r2-dica">Toque na resposta que completa o desenho.</p></section>
   <section class="tela" id="t-col"><div class="mas" id="col-mas"><span class="bicho">🦉</span><span class="balao" id="col-balao"></span></div><div class="prog"><i id="col-bar"></i></div><div class="num" id="col-num">Item</div><div id="col-pag" style="position:relative;width:100%;max-width:980px"><img class="img cheia" id="col-img" alt="" draggable="false" style="width:100%"><span id="col-pulso" style="position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(238,116,24,.35);display:none;pointer-events:none"></span></div><button class="cont" id="col-cont" hidden>▶ Continuar</button><p class="sub" id="col-dica"></p></section>
   <section class="tela" id="t-fdt-play"><h1 style="font-size:40px" id="fdt-tit">Vamos jogar?</h1><p class="msg">Quando você tocar no botão verde, vai começar. Responda o mais depressa que puder, sem errar.</p><button class="play" id="fdt-play">▶ PLAY<small>toque para começar</small></button></section>
@@ -164,7 +167,7 @@ var CAud = (function () {
 
   /* ---- voz, música e mascote (o som só liga depois do primeiro toque: regra dos navegadores) ---- */
   var DICAS_R2 = ['Olhe com atenção! 👀', 'Qual peça completa o desenho? 🧩', 'Pense com calma, sem pressa. 🌿', 'Você está indo muito bem! 🌟', 'Vamos para a próxima! 🚀'], DICAS = ['Olhe com atenção! 👀', 'Qual figura combina? 🧩', 'Pense com calma, sem pressa. 🌿', 'Você está indo muito bem! 🌟', 'Vamos para a próxima! 🚀'];
-  var ultimoVk = null, fimFala = false, ultimaVoz = '', fdtVozPlay = '', fdtIniciando = false, esperaCol = false, esperaR2 = false, gate = true, pend = null, bfpTexto = '';
+  var ultimoVk = null, fimFala = false, ultimaVoz = '', fdtVozPlay = '', fdtIniciando = false, esperaCol = false, esperaR2 = false, gate = true, pend = null, bfpTexto = '', mascTexto = '';
   function festa(txt) { var f = $('#festa'); f.innerHTML = '<div>' + txt + '<br>🎉 ⭐ 🌟 🎈</div>'; f.classList.add('on'); CAud.festa(); setTimeout(function () { f.classList.remove('on'); }, 1100); }
   function cena(d, btn, fallback) { // fala a cena nova (uma vez por vk) e liga o lembrete; o botão Continuar só aparece depois da fala
     if (btn) btn.hidden = true;
@@ -192,6 +195,14 @@ var CAud = (function () {
       Array.prototype.forEach.call($('#bfp-n7').children, function (b) { b.classList.toggle('sel', String(d.marca) === b.dataset.n); });
       tela('t-bfp'); rot('item ' + d.i + ' de ' + d.n); if (d.vk !== ultimoVk) { ultimoVk = d.vk; CAud.calar(); }
     }
+    else if (d.t === 'masc-ini') { $('#masc-instr').textContent = d.instr || ''; tela('t-masc-ini'); rot('instruções'); cena(d, null); }
+    else if (d.t === 'masc-item') {
+      ultimoItem = d.i; mascTexto = d.texto; $('#masc-n').textContent = 'Item ' + d.i + ' de ' + d.n; $('#masc-txt').textContent = d.texto; $('#masc-bar').style.width = Math.round((d.i - 1) / d.n * 100) + '%';
+      var em = Math.min(4, Math.floor((d.i - 1) / 8)); $('#masc-est').innerHTML = '★'.repeat(em) + '<i>' + '☆'.repeat(5 - em) + '</i>';
+      var mm = { 11: 'Um quarto do caminho! 🌟', 20: 'Metade! Continue assim. 🌟🌟', 30: 'Falta pouco! 🌟🌟🌟', 36: 'Quase lá, últimos itens! 🌟🌟🌟🌟' }[d.i]; $('#masc-msg').textContent = mm || '';
+      Array.prototype.forEach.call($('#masc-n4').children, function (b) { b.classList.toggle('sel', d.marca !== '' && d.marca != null && String(d.marca) === b.dataset.n); });
+      tela('t-masc'); rot('item ' + d.i + ' de ' + d.n); cena(d, null);
+    }
     else if (d.t === 'r2-prancha') {
       ultimaPlaca = d.i; esperaR2 = !!d.espera; $('#r2-num').textContent = 'Prancha ' + d.i + ' de 30';
       var img = $('#r2-img'); if (d.img) { img.src = d.img; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
@@ -215,6 +226,10 @@ var CAud = (function () {
 
   /* ---- botões da criança ---- */
   var n7 = $('#bfp-n7'); for (var i = 1; i <= 7; i++) { (function (n) { var b = document.createElement('button'); b.textContent = n; b.dataset.n = n; b.onclick = function () { b.classList.add('sel'); bip(); CAud.toque(); CAud.pop(520 + n * 30); enviar({ t: 'resp', i: ultimoItem, v: n }); }; n7.appendChild(b); })(i); }
+  var n4 = $('#masc-n4'), ROT4 = ['Nunca', 'Raramente', 'Às vezes', 'Frequentemente']; for (var q = 0; q <= 3; q++) { (function (n) { var b = document.createElement('button'); b.dataset.n = n; b.innerHTML = n + '<small>' + ROT4[n] + '</small>'; b.onclick = function () { b.classList.add('sel'); bip(); CAud.toque(); CAud.pop(520 + n * 45); enviar({ t: 'resp', i: ultimoItem, v: n }); }; n4.appendChild(b); })(q); }
+  $('#masc-ouvir').onclick = function () { CAud.falar($('#masc-instr').textContent); };
+  $('#masc-item-ouvir').onclick = function () { CAud.falar(mascTexto); };
+  $('#masc-play').onclick = function () { tela_cheia(); bip(); CAud.calar(); enviar({ t: 'play' }); };
   var let_ = $('#r2-let'); 'ABCDEFGH'.split('').forEach(function (L) { var b = document.createElement('button'); b.textContent = L; b.onclick = function () { if (esperaR2) return; b.classList.add('sel'); bip(); CAud.toque(); CAud.pop(520 + 'ABCDEFGH'.indexOf(L) * 40); enviar({ t: 'resp', i: ultimaPlaca, v: L }); }; let_.appendChild(b); });
   $('#r2-cont').onclick = function () { bip(); CAud.toque(); enviar({ t: 'prox' }); };
   $('#col-cont').onclick = function () { bip(); CAud.toque(); enviar({ t: 'prox' }); };
